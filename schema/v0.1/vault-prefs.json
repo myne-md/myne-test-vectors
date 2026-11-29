@@ -176,6 +176,43 @@
             "screen_capture_protection": {
               "type": "boolean"
             },
+            "home_cards": {
+              "type": "array",
+              "description": "The home surface's arrangement (myne-md/myne#1074): an ordered array of card objects. `id` identifies the card in the arrangement, `kind` picks the renderer, `span` is 1..=4 and omitted at its default of 1, and `options` is the widget's own string-to-string settings, sorted by key and omitted when empty. The codec never interprets `options`.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "kind"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "kind": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "span": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  },
+                  "options": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "home_open_on_start": {
+              "type": "boolean",
+              "description": "Whether THIS DEVICE opens the home tab at startup (myne-md/myne#1074). Device-local and never synced; emitted only when true, so a vault that never turned it on decodes with the switch off."
+            },
             "ai_enabled": {
               "type": "boolean",
               "description": "Local-AI master toggle (SYNC-12, local-ai epic MYND-406). Option<bool>; absent ≡ host-applied default-OFF (opt-in, privacy-default). Only an explicit true/false emits the key. Canonical key 'ai_e' sorts ahead of screen_capture_protection."
