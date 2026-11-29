@@ -1106,6 +1106,45 @@
         "meeting_ai_prompt": "Summarize tersely, decisions first.",
         "new_note_location": "specific"
       }
+    },
+    {
+      "vector_id": "vault-prefs/v0.1/encrypt-home-cards",
+      "description": "The home surface's arrangement (myne-md/myne#1074): two cards, the second carrying an options OBJECT written out of key order by the caller, and a markdown value supplied DECOMPOSED (cafe + U+0301). Pins the canonical member order id < kind < options < span (an option sorts between kind and span, alphabetically by byte like every other member), span omitted at its default of 1 and written at 2, options omitted entirely for a card that carries none, the option keys sorted on write (align < markdown), the NFC fold every string value gets before it is encoded (the plaintext carries U+00E9, not the two-code-point sequence the caller passed), and home_cards < home_open_on_start < screen_capture_protection on PrefsView. Nonce 0xFD x24 is this case's own slot in the family registry.",
+      "case_kind": "encrypt",
+      "input_root_key_hex": "4242424242424242424242424242424242424242424242424242424242424242",
+      "input_account_number_hash_hex": "33333333333333333333333333333333",
+      "input_plaintext_canonical_utf8_hex": "7b22686f6d655f6361726473223a5b7b226964223a22726563656e74222c226b696e64223a22726563656e742d6e6f746573227d2c7b226964223a2271756f7465222c226b696e64223a226d61726b646f776e222c226f7074696f6e73223a7b22616c69676e223a2263656e746572222c226d61726b646f776e223a22426520636166c3a92e227d2c227370616e223a327d5d2c22686f6d655f6f70656e5f6f6e5f7374617274223a747275652c2273637265656e5f636170747572655f70726f74656374696f6e223a747275657d",
+      "input_prefs_nonce_hex": "fdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfd",
+      "informational_prefs_key_hex": "5bcde07db935664508eaed288e84dc6819b11a1fa831e1aa6f024ff034cff4c4",
+      "expected_prefs_blob_hex": "4d5950310100fdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfd000000ef7268c4394655b9fb197039134f47e73ff705be9e78015eb8b757a1e1f9fe35cd66df2bdd4ccf5fd205c45a79b7aca82b76eca44677c8b80675e0d292d25c7d34b54e15266de7179a95a27fc36de5278ca42366bcb222336de1911dfee45a375efacb4aea4dfe76030bbfb1bad704143dbd24e6f8e7a486f7679509cfc14fb1052aa06d869044b0f7cb42eb4e96d0035c3bd099bf14e996807ae0247988115f4de0d21b8d15db957fb16966d6b7766412a136a1583636059308afb1d0a86bbbdadeb26e2a91b96837e69ccdc082afc04a58234ecc227c6fb3910139387dc7d2c8e28a7d90c102211bb06899716540d4"
+    },
+    {
+      "vector_id": "vault-prefs/v0.1/decrypt-home-cards",
+      "description": "Round-trip with encrypt-home-cards. A decoder must surface both cards with their options, the option keys SORTED (align before markdown), and the string values in the FOLDED form the encoder wrote, so a re-save is byte-identical: an implementation that preserved the caller's decomposed input, or its key order, would re-encode a different blob than the one this case pins.",
+      "case_kind": "decrypt_ok",
+      "input_blob_hex": "4d5950310100fdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfd000000ef7268c4394655b9fb197039134f47e73ff705be9e78015eb8b757a1e1f9fe35cd66df2bdd4ccf5fd205c45a79b7aca82b76eca44677c8b80675e0d292d25c7d34b54e15266de7179a95a27fc36de5278ca42366bcb222336de1911dfee45a375efacb4aea4dfe76030bbfb1bad704143dbd24e6f8e7a486f7679509cfc14fb1052aa06d869044b0f7cb42eb4e96d0035c3bd099bf14e996807ae0247988115f4de0d21b8d15db957fb16966d6b7766412a136a1583636059308afb1d0a86bbbdadeb26e2a91b96837e69ccdc082afc04a58234ecc227c6fb3910139387dc7d2c8e28a7d90c102211bb06899716540d4",
+      "input_root_key_hex": "4242424242424242424242424242424242424242424242424242424242424242",
+      "input_account_number_hash_hex": "33333333333333333333333333333333",
+      "expected_plaintext_canonical_utf8_hex": "7b22686f6d655f6361726473223a5b7b226964223a22726563656e74222c226b696e64223a22726563656e742d6e6f746573227d2c7b226964223a2271756f7465222c226b696e64223a226d61726b646f776e222c226f7074696f6e73223a7b22616c69676e223a2263656e746572222c226d61726b646f776e223a22426520636166c3a92e227d2c227370616e223a327d5d2c22686f6d655f6f70656e5f6f6e5f7374617274223a747275652c2273637265656e5f636170747572655f70726f74656374696f6e223a747275657d",
+      "expected_prefs_view": {
+        "home_cards": [
+          {
+            "id": "recent",
+            "kind": "recent-notes"
+          },
+          {
+            "id": "quote",
+            "kind": "markdown",
+            "options": {
+              "align": "center",
+              "markdown": "Be café."
+            },
+            "span": 2
+          }
+        ],
+        "home_open_on_start": true,
+        "screen_capture_protection": true
+      }
     }
   ]
 }
