@@ -97,6 +97,24 @@
       ]
     },
     {
+      "vector_id": "aad-construction/v0.1/aad_search_index_delta_record",
+      "description": "AAD bound into each record of the vault.search.delta append-only log (§9.6.6). 'search-index-delta-record' (25 bytes) then account_number_hash (16) + epoch (8, big-endian) + base_tag (16) — the 78-byte record AAD. The two extra fields are the ones the base blob does not carry: they make a record relabelled into another epoch or another base fail the AEAD instead of replaying into an index it does not belong to.",
+      "input_builder_name": "aad_search_index_delta_record",
+      "input_account_number_hash_hex": "a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3",
+      "input_epoch": 7,
+      "input_base_tag_hex": "abababababababababababababababab",
+      "expected_aad_hex": "6d796e652e76302e317c0100197365617263682d696e6465782d64656c74612d7265636f7264a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a30000000000000007abababababababababababababababab",
+      "informational_aad_segments": [
+        { "offset": 0, "length": 10, "label": "aad_prefix", "bytes_hex": "6d796e652e76302e317c" },
+        { "offset": 10, "length": 1, "label": "protocol_version", "bytes_hex": "01" },
+        { "offset": 11, "length": 2, "label": "role_length_be16", "bytes_hex": "0019" },
+        { "offset": 13, "length": 25, "label": "role_label", "bytes_hex": "7365617263682d696e6465782d64656c74612d7265636f7264" },
+        { "offset": 38, "length": 16, "label": "account_number_hash", "bytes_hex": "a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3" },
+        { "offset": 54, "length": 8, "label": "epoch", "bytes_hex": "0000000000000007" },
+        { "offset": 62, "length": 16, "label": "base_tag", "bytes_hex": "abababababababababababababababab" }
+      ]
+    },
+    {
       "vector_id": "aad-construction/v0.1/aad_workspace_blob",
       "description": "AAD bound into the AEAD encryption of the vault.workspace blob (§9.7, MYND-254). Same shape as aad_prefs_blob / aad_search_index_blob with the distinct role 'workspace-blob' (14 bytes) — domain-separates the workspace state from the other vault singletons so none AEAD-verifies under another's key/AAD.",
       "input_builder_name": "aad_workspace_blob",

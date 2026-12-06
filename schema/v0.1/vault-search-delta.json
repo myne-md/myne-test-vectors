@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://myne-md.github.io/myne-test-vectors/schema/v0.1/vault-search-delta.json",
+  "title": "vault-search-delta — case shape (v0.1)",
+  "description": "The MYS2 append-only delta log for the vault.search index (protocol/test vectors, myne-md/myne#87). Pins the 30-byte header (magic MYS2 / protocol_version / delta_format_version / epoch u64 BE / base_tag) and the framed records (record_len u32 BE, epoch u64 BE, 24-byte nonce, ciphertext + 32-byte CTX tag), the replay/truncation contract and the structural rejects. Spec contract: docs/spec/protocol.md §9.6.6–§9.6.9, §9.6.11, §5.2 and §6.4.",
+  "oneOf": [
+    {
+      "title": "encrypt — pin the header and one or more framed records",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vector_id",
+        "description",
+        "case_kind",
+        "input_root_key_hex",
+        "input_account_number_hash_hex",
+        "input_base_header_hex",
+        "input_epoch",
+        "input_records",
+        "expected_log_hex"
+      ],
+      "properties": {
+        "vector_id": {
+          "type": "string",
+          "pattern": "^vault-search-delta/v0\\.1/[a-z0-9-]+$"
+        },
+        "description": { "type": "string", "minLength": 1 },
+        "case_kind": { "const": "encrypt" },
+        "input_root_key_hex": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "input_account_number_hash_hex": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+        "input_base_header_hex": {
+          "type": "string",
+          "pattern": "^([0-9a-f]{2})+$",
+          "description": "The 34-byte base vault.search header. base_tag is DERIVED from it as SHA-256(bytes)[:16]; the case must not store the tag instead."
+        },
+        "informational_base_tag_hex": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$",
+          "description": "Optional cross-check: the derived base_tag the header should produce."
+        },
+        "input_epoch": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The log generation written into the header and into every record's clear framing."
+        },
+        "input_records": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["plaintext_hex", "nonce_hex"],
+            "properties": {
+              "plaintext_hex": { "type": "string", "pattern": "^([0-9a-f]{2})*$" },
+              "nonce_hex": { "type": "string", "pattern": "^[0-9a-f]{48}$" }
+            }
+          }
+        },
+        "expected_log_hex": {
+          "type": "string",
+          "pattern": "^([0-9a-f]{2})+$",
+          "description": "30-byte header followed by the framed records, byte for byte."
+        }
+      }
+    },
+    {
+      "title": "decrypt_ok — clean replay of a whole log",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vector_id",
+        "description",
+        "case_kind",
+        "input_root_key_hex",
+        "input_account_number_hash_hex",
+        "input_base_header_hex",
+        "input_log_hex",
+        "expected_record_plaintexts_hex",
+        "expected_valid_len"
+      ],
+      "properties": {
+        "vector_id": { "type": "string", "pattern": "^vault-search-delta/v0\\.1/[a-z0-9-]+$" },
+        "description": { "type": "string", "minLength": 1 },
+        "case_kind": { "const": "decrypt_ok" },
+        "input_root_key_hex": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "input_account_number_hash_hex": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+        "input_base_header_hex": { "type": "string", "pattern": "^([0-9a-f]{2})+$" },
+        "input_log_hex": { "type": "string", "pattern": "^([0-9a-f]{2})+$" },
+        "expected_record_plaintexts_hex": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^([0-9a-f]{2})*$" }
+        },
+        "expected_valid_len": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Byte length the next append truncates to."
+        },
+        "expected_stopped": {
+          "type": ["string", "null"],
+          "description": "Null for a clean replay."
+        }
+      }
+    },
+    {
+      "title": "decrypt_aead_fail — a record the AEAD refuses; earlier records still apply",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vector_id",
+        "description",
+        "case_kind",
+        "input_root_key_hex",
+        "input_account_number_hash_hex",
+        "input_base_header_hex",
+        "input_log_hex",
+        "expected_record_plaintexts_hex"
+      ],
+      "properties": {
+        "vector_id": { "type": "string", "pattern": "^vault-search-delta/v0\\.1/[a-z0-9-]+$" },
+        "description": { "type": "string", "minLength": 1 },
+        "case_kind": { "const": "decrypt_aead_fail" },
+        "input_root_key_hex": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "input_account_number_hash_hex": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+        "input_base_header_hex": { "type": "string", "pattern": "^([0-9a-f]{2})+$" },
+        "input_log_hex": { "type": "string", "pattern": "^([0-9a-f]{2})+$" },
+        "expected_record_plaintexts_hex": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^([0-9a-f]{2})*$" }
+        }
+      }
+    },
+    {
+      "title": "parse_fail — a structural reject a caller must surface distinctly",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vector_id",
+        "description",
+        "case_kind",
+        "input_root_key_hex",
+        "input_account_number_hash_hex",
+        "input_base_header_hex",
+        "input_log_hex",
+        "expected_error"
+      ],
+      "properties": {
+        "vector_id": { "type": "string", "pattern": "^vault-search-delta/v0\\.1/[a-z0-9-]+$" },
+        "description": { "type": "string", "minLength": 1 },
+        "case_kind": { "const": "parse_fail" },
+        "input_root_key_hex": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "input_account_number_hash_hex": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+        "input_base_header_hex": { "type": "string", "pattern": "^([0-9a-f]{2})+$" },
+        "input_log_hex": { "type": "string", "pattern": "^([0-9a-f]{2})+$" },
+        "expected_error": {
+          "type": "string",
+          "enum": [
+            "magic_mismatch",
+            "delta_format_unsupported",
+            "base_tag_mismatch",
+            "record_len_overflow",
+            "epoch_mismatch"
+          ]
+        }
+      }
+    },
+    {
+      "title": "replay — a torn or retired tail the replay stops at",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vector_id",
+        "description",
+        "case_kind",
+        "input_root_key_hex",
+        "input_account_number_hash_hex",
+        "input_base_header_hex",
+        "input_log_hex",
+        "expected_record_plaintexts_hex",
+        "expected_valid_len",
+        "expected_stopped"
+      ],
+      "properties": {
+        "vector_id": { "type": "string", "pattern": "^vault-search-delta/v0\\.1/[a-z0-9-]+$" },
+        "description": { "type": "string", "minLength": 1 },
+        "case_kind": { "const": "replay" },
+        "input_root_key_hex": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "input_account_number_hash_hex": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+        "input_base_header_hex": { "type": "string", "pattern": "^([0-9a-f]{2})+$" },
+        "input_log_hex": { "type": "string", "pattern": "^([0-9a-f]{2})+$" },
+        "expected_record_plaintexts_hex": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^([0-9a-f]{2})*$" }
+        },
+        "expected_valid_len": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Byte length the next append truncates to."
+        },
+        "expected_stopped": {
+          "type": ["string", "null"],
+          "description": "Null for a clean stop (a torn tail is discarded whole), otherwise the SearchDeltaError name."
+        }
+      }
+    }
+  ]
+}
