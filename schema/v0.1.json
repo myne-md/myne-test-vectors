@@ -27,6 +27,7 @@
         "ctx-aead",
         "argon2id",
         "vault-search",
+        "vault-search-delta",
         "password-policy",
         "bip39-recovery",
         "aad-construction",
@@ -240,6 +241,19 @@
           "type": "array",
           "items": {
             "$ref": "https://myne-md.github.io/myne-test-vectors/schema/v0.1/vault-search.json"
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "schema": {
+          "const": "vault-search-delta"
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "$ref": "https://myne-md.github.io/myne-test-vectors/schema/v0.1/vault-search-delta.json"
           }
         }
       }
