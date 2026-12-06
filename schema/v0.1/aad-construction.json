@@ -31,6 +31,7 @@
         "aad_note_item_key_wrap",
         "aad_prefs_blob",
         "aad_search_index_blob",
+        "aad_search_index_delta_record",
         "aad_workspace_blob",
         "aad_graph_layout_blob",
         "aad_vault_indices_blob",
@@ -86,7 +87,17 @@
     "input_account_number_hash_hex": {
       "type": "string",
       "pattern": "^[0-9a-f]{32}$",
-      "description": "Present for aad_prefs_blob / aad_search_index_blob / aad_workspace_blob / aad_vault_indices_blob / aad_personal_dictionary_blob / aad_quick_unlock_blob / aad_chats_catalog / aad_chats_blob."
+      "description": "Present for aad_prefs_blob / aad_search_index_blob / aad_search_index_delta_record / aad_workspace_blob / aad_vault_indices_blob / aad_personal_dictionary_blob / aad_quick_unlock_blob / aad_chats_catalog / aad_chats_blob."
+    },
+    "input_epoch": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Present ONLY for aad_search_index_delta_record — the log generation, bound big-endian after account_number_hash (§9.6.6)."
+    },
+    "input_base_tag_hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "description": "Present ONLY for aad_search_index_delta_record — SHA-256(base vault.search header)[:16], bound after the epoch (§9.6.6)."
     },
     "input_provider_kind": {
       "type": "integer",
@@ -150,6 +161,8 @@
               "items_key_id",
               "note_uuid",
               "account_number_hash",
+              "epoch",
+              "base_tag",
               "provider_kind",
               "content_type_length_be16",
               "content_type",
