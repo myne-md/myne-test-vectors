@@ -9,7 +9,7 @@ Before MYND-486 the palettes were device-local **plaintext** at `app_config_dir/
 
 ## Opaque inner plaintext (unlike `vault-prefs`)
 
-`vault.themes` is **payload-agnostic**: the inner plaintext is an opaque byte string the client layer produces (at `themes_format_version` `0x01`, a deterministic-JSON `{name → {palette, created_at, updated_at, deleted_at?}}` map whose per-name wall clocks drive the Phase 2 sync merge). The protocol crate owns only the crypto framing — magic, version bytes, AEAD, AAD — while the map serialization is the client layer's concern, versioned by the `themes_format_version` byte at offset 5. So, unlike `vault-prefs`, there is **no canonical-JSON inner shape** to pin: these vectors treat the plaintext as raw bytes and pin byte-transparency across the AEAD envelope. (Same posture as `vault-search` / `vault-workspace` / `vault-indices` / `vault-dictionary` — the vault-singleton blob family, one magic + one KEK + one AAD role each.)
+`vault.themes` is **payload-agnostic**: the inner plaintext is an opaque byte string the client layer produces (at `themes_format_version` `0x01`, a deterministic-JSON `{name → {palette, created_at, updated_at, deleted_at?}}` map whose per-name wall clocks drive the sync merge). The protocol crate owns only the crypto framing — magic, version bytes, AEAD, AAD — while the map serialization is the client layer's concern, versioned by the `themes_format_version` byte at offset 5. So, unlike `vault-prefs`, there is **no canonical-JSON inner shape** to pin: these vectors treat the plaintext as raw bytes and pin byte-transparency across the AEAD envelope. (Same posture as `vault-search` / `vault-workspace` / `vault-indices` / `vault-dictionary` — the vault-singleton blob family, one magic + one KEK + one AAD role each.)
 
 ## Two distinct load-bearing role strings
 
@@ -20,7 +20,7 @@ A porter must not conflate the two role strings this codec uses — they are dif
 
 This `vault-themes` category exercises both end-to-end through the full encode/decode pipeline.
 
-A **third** themes-related registry entry exists and is *not* exercised here: `"themes-sync-id"` (§ 3.4) derives the reserved 16-byte sync blob-id of `vault.themes` for Phase 2 sync (`sync-protocol.md` § 10.2.2). It is an **identifier** derivation, not a KEK — the themes KEK stays `custom-themes-key`. It is pinned in the `hkdf-sha256` category alongside its `catalog-sync-id` / `prefs-sync-id` siblings.
+A **third** themes-related registry entry exists and is *not* exercised here: `"themes-sync-id"` (§ 3.4) derives the reserved 16-byte sync blob-id of `vault.themes` for sync (`sync-protocol.md` § 10.2.2). It is an **identifier** derivation, not a KEK — the themes KEK stays `custom-themes-key`. It is pinned in the `hkdf-sha256` category alongside its `catalog-sync-id` / `prefs-sync-id` siblings.
 
 ## Pipeline (as fixed by the reference implementation)
 
@@ -128,6 +128,6 @@ Runner: `vault_themes_v0_2_vectors` (`protocol/tests/vectors.rs`).
 
 - **Encode-only error modes.** `ThemesBlobError::PlaintextTooLarge` (plaintext above the 4-MiB cap) and `ThemesBlobError::RandomnessUnavailable` (OS CSPRNG failure in the non-`_raw` wrapper) are encode-side and cannot be expressed as a decode-a-blob case, so they are not vectored. The cap is pinned from the read direction by the `ciphertext-len-overflow` case instead.
 - **The inner `{name → palette}` serialization format.** That is the client layer's concern (client-opaque to this codec); a future `themes_format_version` bump changes it without touching this crypto framing. The per-name wall clocks that drive the sync merge live inside those opaque bytes.
-- **The Phase 2 sync blob-id derivation** (`"themes-sync-id"`, § 3.4 / `sync-protocol.md` § 10.2.2) — an identifier derivation pinned in `hkdf-sha256`, not part of this codec's framing.
+- **The sync blob-id derivation** (`"themes-sync-id"`, § 3.4 / `sync-protocol.md` § 10.2.2) — an identifier derivation pinned in `hkdf-sha256`, not part of this codec's framing.
 - **The client-layer fall-back discipline** (absent file / truncated / AEAD-fail / unsupported-format all collapse to "the empty theme store") — wrapper behavior is verified by `myne-core` / `src-tauri` integration tests, not cross-implementation vectors.
 - **Schema evolution within v0.1.** A future `themes_format_version` lands as a new case rather than mutating existing entries (immutable `vector_id`s).
