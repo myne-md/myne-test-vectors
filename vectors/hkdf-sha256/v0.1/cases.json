@@ -228,7 +228,7 @@
     },
     {
       "vector_id": "hkdf-sha256/v0.1/zero-root-vault-head-mac",
-      "description": "All-zero root_key with the VaultHeadMac role (MYND-416/417, §3.4; sync-protocol.md §3). HMAC key for the sync vault head — keys HMAC-SHA-256(key, head_mac_input) for the fork-consistency head and re-verifies the device-local MYH1 vault.head-state baseline; role string 'vault-head-mac' (14 ASCII bytes). NOT a blob KEK. Pairs with the other zero-root vectors under the same trivial root — catches a role-confusion bug that would collapse the head-MAC lineage onto a blob KEK's info string.",
+      "description": "All-zero root_key with the VaultHeadMac role (MYND-416/417, §3.4; sync-protocol.md §3). HMAC key for the Phase 2 sync vault head — keys HMAC-SHA-256(key, head_mac_input) for the fork-consistency head and re-verifies the device-local MYH1 vault.head-state baseline; role string 'vault-head-mac' (14 ASCII bytes). NOT a blob KEK. Pairs with the other zero-root vectors under the same trivial root — catches a role-confusion bug that would collapse the head-MAC lineage onto a blob KEK's info string.",
       "input_root_key_hex": "0000000000000000000000000000000000000000000000000000000000000000",
       "input_role": "vault-head-mac",
       "expected_subkey_hex": "1b7159a23f720087dbaa82ceebd3514fc9b63cd795bcf9a8754441aa88b0e401"
@@ -243,7 +243,7 @@
     },
     {
       "vector_id": "hkdf-sha256/v0.1/zero-root-server-auth",
-      "description": "All-zero root_key with the ServerAuth role (MYND-420, §3.4 + §11.1). The sync server-authentication secret proven to the sync server via SCRAM-SHA-256-PLUS at device-enroll and NEVER transmitted (the server stores only a StoredKey/ServerKey verifier); role string 'server-auth' (11 ASCII bytes). NOT a blob KEK. Pairs with the other zero-root vectors under the same trivial root.",
+      "description": "All-zero root_key with the ServerAuth role (MYND-420, §3.4 + §11.1). The Phase 2 server-authentication secret proven to the sync server via SCRAM-SHA-256-PLUS at device-enroll and NEVER transmitted (the server stores only a StoredKey/ServerKey verifier); role string 'server-auth' (11 ASCII bytes). NOT a blob KEK. Pairs with the other zero-root vectors under the same trivial root.",
       "input_root_key_hex": "0000000000000000000000000000000000000000000000000000000000000000",
       "input_role": "server-auth",
       "expected_subkey_hex": "1c602e2878eddd4d852b07c9e01e78b876f24a4fbe58b0ef9b2cb8a544bf148f"
@@ -311,7 +311,7 @@
     },
     {
       "vector_id": "hkdf-sha256/v0.1/chats-catalog-sync-id",
-      "description": "sync blob-id of vault.chats (§3.4 + sync-protocol.md §10.2.5): the FIRST 16 BYTES of the 32-byte output are the id; an IDENTIFIER derivation like catalog-sync-id, NOT a KEK (the catalog KEK stays chats-catalog-key).",
+      "description": "Phase-2 sync blob-id of vault.chats (§3.4 + sync-protocol.md §10.2.5): the FIRST 16 BYTES of the 32-byte output are the id; an IDENTIFIER derivation like catalog-sync-id, NOT a KEK (the catalog KEK stays chats-catalog-key).",
       "input_root_key_hex": "4242424242424242424242424242424242424242424242424242424242424242",
       "input_role": "chats-catalog-sync-id",
       "informational_info_utf8_hex": "6d796e652e76302e312063686174732d636174616c6f672d73796e632d6964",
