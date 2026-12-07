@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://myne-md.github.io/myne-test-vectors/schema/v0.1/bip39-recovery.json",
   "title": "bip39-recovery — case shape (v0.1)",
-  "description": "Pins the END-TO-END recovery composition protocol::phrase::normalize_user_phrase (§7.4) -> protocol::derive_recovery_wrap_key_from_normalized (§3.1): a raw user-typed 24-word phrase is NFKD-normalized then fed DIRECTLY to Argon2id (NOT through BIP-39's PBKDF2 step). Composes the existing phrase_normalize + argon2id category pipelines into one vector. The defining property: distinct raw inputs that normalize to the same phrase MUST derive the same recovery_wrap_key — this is what pins the NFKD-before-Argon2id ordering. Argon2id at canonical Phase 1 params (m=256 MiB, t=3, p=2, v=0x13) — ~3s per case. Spec contract: docs/spec/protocol.md §3.1 (recovery KDF) + §7.4 (phrase normalization).",
+  "description": "Pins the END-TO-END recovery composition protocol::phrase::normalize_user_phrase (§7.4) -> protocol::derive_recovery_wrap_key_from_normalized (§3.1): a raw user-typed 24-word phrase is NFKD-normalized then fed DIRECTLY to Argon2id (NOT through BIP-39's PBKDF2 step). Composes the existing phrase_normalize + argon2id category pipelines into one vector. The defining property: distinct raw inputs that normalize to the same phrase MUST derive the same recovery_wrap_key — this is what pins the NFKD-before-Argon2id ordering. Argon2id at canonical v0.1 params (m=256 MiB, t=3, p=2, v=0x13) — ~3s per case. Spec contract: docs/spec/protocol.md §3.1 (recovery KDF) + §7.4 (phrase normalization).",
   "type": "object",
   "required": [
     "vector_id",

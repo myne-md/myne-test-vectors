@@ -3,7 +3,7 @@
 Pins the byte mapping of the `vault.personality` singleton codec (`MYZ1`, myne-md/myne#697): `encode_agent_personality_blob_raw` + `decode_agent_personality_blob` + `aad_agent_personality_blob` (Rust crate `protocol`, main `myne` repo). `vault.personality` carries the user's standing voice directives for the AI (`protocol.md` §9.27). **User-authored only**: written from Settings, never by the agent (no verb writes it, `decisions.md` 2026-09-10). Written only while `ai_enabled` is on; synced as whole-value LWW (`sync-protocol.md` §10.2.7, the themes-palette rule); backed up.
 
 **Reference implementation:** `protocol/src/agent_personality_blob.rs` (the prefs/themes singleton shape).
-**Spec:** `docs/spec/protocol.md` § 9.27 (`MYZ1` envelope + directives inner shape + report-don't-empty + 256-KiB cap) + § 5.2 (AAD formula, role `"personality-blob"`, 45-byte AAD) + § 3.4 registry entries `"agent-personality-key"` (the KEK role) and `"agent-personality-sync-id"` (the Phase-2 sync blob-id role).
+**Spec:** `docs/spec/protocol.md` § 9.27 (`MYZ1` envelope + directives inner shape + report-don't-empty + 256-KiB cap) + § 5.2 (AAD formula, role `"personality-blob"`, 45-byte AAD) + § 3.4 registry entries `"agent-personality-key"` (the KEK role) and `"agent-personality-sync-id"` (the sync blob-id role).
 
 ## Canonical personality inner plaintext
 
@@ -12,7 +12,7 @@ The inner plaintext is the client layer's canonical personality JSON: an object 
 ## Two distinct load-bearing role strings, plus the sync identifier
 
 - **KEK (HKDF) role** `"agent-personality-key"` (22 ASCII bytes) — `personality_key = DeriveSubkey(root_key, "agent-personality-key")` per § 3.2 + § 3.4. Pinned independently in the `hkdf-sha256` category.
-- **Sync-id (HKDF) role** `"agent-personality-sync-id"` (26 ASCII bytes) — the Phase-2 sync blob-id of `vault.personality` (first 16 bytes of the output), an identifier derivation like `themes-sync-id`, NOT a KEK. Pinned independently in the `hkdf-sha256` category.
+- **Sync-id (HKDF) role** `"agent-personality-sync-id"` (26 ASCII bytes) — the sync blob-id of `vault.personality` (first 16 bytes of the output), an identifier derivation like `themes-sync-id`, NOT a KEK. Pinned independently in the `hkdf-sha256` category.
 - **AAD role** `"personality-blob"` (16 ASCII bytes, length-prefixed) — the role inside `aad_agent_personality_blob`: `"myne.v0.1|"` (10 B) + protocol_version `0x01` (1 B) + 2-B BE length `0x0010` + role (16 B) + `account_number_hash` (16 B) = 45 bytes. Pinned by the `aad-construction` case.
 
 ## The v0.2 side

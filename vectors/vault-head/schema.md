@@ -1,6 +1,6 @@
 # `vault-head` vectors (v0.1)
 
-Byte-level KAT for the **Phase 2 sync vault head** — the fork-consistency
+Byte-level KAT for the **sync vault head** — the fork-consistency
 primitive of `docs/spec/sync-protocol.md` **§3–§5** (+ `protocol.md` §3.4 for the
 MAC key role). Reference implementation: `protocol/src/vault_head.rs`
 (`VaultHead::seal`, `compute_vault_head_mac`, `compute_head_id`,

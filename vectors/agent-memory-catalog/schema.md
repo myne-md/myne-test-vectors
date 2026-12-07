@@ -3,7 +3,7 @@
 Pins the byte mapping of the `vault.agent-memory` conversations-catalog-shaped codec (`MYN1`, myne-md/myne#697): `encode_agent_memory_catalog_blob_raw` + `decode_agent_memory_catalog_blob` + `aad_agent_memory_catalog` (Rust crate `protocol`, main `myne` repo). `vault.agent-memory` is the vault-level singleton encrypted **agent-memory catalog** (`protocol.md` §9.25) that lives next to `vault.chats` / `vault.prefs` and maps memory-entry ids to their roster rows. Written only while the runtime beta opt-in `ai_enabled` is on (the same runtime beta opt-in gate the other AI-backed families follow); synced Class-1, backed up.
 
 **Reference implementation:** `protocol/src/agent_memory_blob.rs` (the chats-catalog shape).
-**Spec:** `docs/spec/protocol.md` § 9.25 (envelope + roster inner shape + report-don't-empty) + § 5.2 (AAD formula, role `"agent-memory-catalog"`, 49-byte AAD) + § 3.4 registry entries `"agent-memory-catalog-key"` (the KEK role) and `"agent-memory-catalog-sync-id"` (the Phase-2 sync blob-id role).
+**Spec:** `docs/spec/protocol.md` § 9.25 (envelope + roster inner shape + report-don't-empty) + § 5.2 (AAD formula, role `"agent-memory-catalog"`, 49-byte AAD) + § 3.4 registry entries `"agent-memory-catalog-key"` (the KEK role) and `"agent-memory-catalog-sync-id"` (the sync blob-id role).
 
 ## Canonical roster inner plaintext (like `chats-catalog` / `attachments-catalog`)
 
@@ -17,7 +17,7 @@ There is no forward-compat unknown-field tolerance case: the catalog is **load-b
 ## Two distinct load-bearing role strings, plus the sync identifier
 
 - **KEK (HKDF) role** `"agent-memory-catalog-key"` (25 ASCII bytes) — `catalog_key = DeriveSubkey(root_key, "agent-memory-catalog-key")` per § 3.2 + § 3.4. Pinned independently in the `hkdf-sha256` category.
-- **Sync-id (HKDF) role** `"agent-memory-catalog-sync-id"` (29 ASCII bytes) — the Phase-2 sync blob-id of `vault.agent-memory` (first 16 bytes of the output), an identifier derivation like `chats-catalog-sync-id`, NOT a KEK. Pinned independently in the `hkdf-sha256` category.
+- **Sync-id (HKDF) role** `"agent-memory-catalog-sync-id"` (29 ASCII bytes) — the sync blob-id of `vault.agent-memory` (first 16 bytes of the output), an identifier derivation like `chats-catalog-sync-id`, NOT a KEK. Pinned independently in the `hkdf-sha256` category.
 - **AAD role** `"agent-memory-catalog"` (20 ASCII bytes, length-prefixed) — the role inside `aad_agent_memory_catalog`: `"myne.v0.1|"` (10 B) + protocol_version `0x01` (1 B) + 2-B BE length `0x0014` + role (20 B) + `account_number_hash` (16 B) = 49 bytes. Pinned by the `aad-construction` case.
 
 ## The v0.2 side
