@@ -3,7 +3,7 @@
 Pins the **Myne dialect clip serializer** (`serializeClipMarkdown`, `src/dialect/clip.ts` in the [main `myne` repo](https://github.com/myne-md/myne)): the `@lezer/markdown`-tree → canonical-D1 emitter that re-authors the best-effort markdown handed off by the browser extension. Each case is a Defuddle-produced markdown source and the byte-exact canonical-D1 output the serializer emits.
 
 **Reference implementation:** TS-side, in the dialect layer (`src/dialect/clip.ts` + the `clip/` helpers — `clip/math.ts`, `clip/escape.ts`, `clip/captureKind.ts`). There is **no Rust reference implementation** — like `markdown-comment` / `property-coercion`, this is a TS-runner category, not a `protocol`-crate codec.
-**Spec:** `docs/spec/markdown-dialect.md` §5 (canonical emit forms) / §6 (round-trip stability). **Ledger:** browser-extension epic `sync-ledger.md` SYNC-7 (a clip is AUTHORED canonical-D1, not a C1-preserved import) + SYNC-11 (canonicalization runs DESKTOP-side via the new tree → canonical-D1 serializer).
+**Spec:** `markdown-dialect.md` §5 (canonical emit forms) / §6 (round-trip stability). **Ledger:** browser-extension epic `sync-ledger.md` SYNC-7 (a clip is AUTHORED canonical-D1, not a C1-preserved import) + SYNC-11 (canonicalization runs DESKTOP-side via the new tree → canonical-D1 serializer).
 
 ## What this category is — and is not
 
