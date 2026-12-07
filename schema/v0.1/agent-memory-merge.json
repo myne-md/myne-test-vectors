@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://myne-md.github.io/myne-test-vectors/schema/v0.1/agent-memory-merge.json",
   "title": "agent-memory-merge \u2014 case shape (v0.1)",
-  "description": "Pins the agent-memory catalog merge rules in myne-core (myne-md/myne#697): the per-id causal join over records, remove-wins tombstones on equal-version ties, and three-way associativity. Pure logic over decoded plaintexts; no keys, no AEAD. Spec contract is docs/spec/sync-protocol.md \u00a710.2.6 + \u00a711.4.",
+  "description": "Pins the agent-memory catalog merge rules in myne-core (myne-md/myne#697): the per-id causal join over records, remove-wins tombstones on equal-version ties, and three-way associativity. Pure logic over decoded plaintexts; no keys, no AEAD. Spec contract is sync-protocol.md \u00a710.2.6 + \u00a711.4.",
   "type": "object",
   "required": [
     "vector_id",
