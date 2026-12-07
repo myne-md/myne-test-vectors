@@ -61,7 +61,7 @@ The regenerator test lives in `protocol/src/subkey.rs::tests::emit_subkey_vector
 **This is a WHOLE-FILE generator, and that is the hazard.** The command above replaces `cases.json` in one act. It is NOT append-safe the way `vault-prefs` is, and the file has in fact been extended by appending one feature's roles at a time rather than by re-emitting all of it:
 
 - the **all-zero** root pairs, covering the roles that predate the alpha root;
-- the **alpha** pseudorandom root, whose pairs cover the sync-family and Phase-2 roles;
+- the **alpha** pseudorandom root, whose pairs cover the sync-family and sync roles;
 - a third root, exercised by `vault-head-mac` and `server-auth`;
 - the **`chats-*` appends** (`chats-catalog-key`, `chats-catalog-sync-id`, `chats-key`; myne-md/myne#675) and the **`agent-*` appends** (`agent-memory-catalog-key`, `agent-memory-catalog-sync-id`, `agent-memory-key`, `agent-personality-key`, `agent-personality-sync-id`; myne-md/myne#697), all eight derived from one input: `[0x42; 32]`, a literal byte pattern rather than a `pseudorandom_root(...)` seed. **Their `vector_id` slugs carry no root prefix**, unlike every earlier case, which is what makes them identifiable as the appended set.
 
@@ -73,4 +73,4 @@ The first three landed with the emitter; the two appends did not. For two releas
 
 - **Tampered info-string vectors.** The Rust reference's type-safe `SubkeyRole` enum makes a tampered info parameter inexpressible at compile time — there's no construction site through which a port could pass a wrong info string and have it survive review. In-crate unit tests at `protocol/src/subkey.rs:174,188` exercise the underlying `derive_with_context` (a `pub(crate)` helper) with intentionally tampered info bytes to confirm the contract; those tests stay in-crate because they're not portable contract assertions.
 - **The full subkey usage flow.** This directory pins only the derivation. Vectors that exercise the derived subkeys' downstream usage (sealing `itemsKey`, encrypting `vault.prefs` plaintext) live in `vectors/vault-prefs/` + `vectors/ctx-aead/` and the planned `vectors/aad-construction/`.
-- **Argon2id-derived roots.** The Phase 1 v0.1 root-key derivation (password → root_key via Argon2id) is pinned in the planned `vectors/argon2id/` directory; the `input_root_key_hex` values here are constants chosen to exercise the HKDF construction independently of the upstream KDF.
+- **Argon2id-derived roots.** The v0.1 v0.1 root-key derivation (password → root_key via Argon2id) is pinned in the planned `vectors/argon2id/` directory; the `input_root_key_hex` values here are constants chosen to exercise the HKDF construction independently of the upstream KDF.

@@ -3,7 +3,7 @@
 Pins the byte mapping of `protocol::encode_chats_catalog_blob_raw` + `protocol::decode_chats_catalog_blob` + `protocol::aad_chats_catalog` (Rust crate `protocol`, in the [main `myne` repo](https://github.com/myne-md/myne)). The codec emits and consumes `vault.chats` — the v0.1 vault-level singleton encrypted **conversations catalog** (`MYM1` magic, myne-md/myne#675) that lives next to `vault.meta` / `vault.prefs` / `vault.search` and maps conversation-ids to their roster rows.
 
 **Reference implementation:** `protocol/src/chats_catalog_blob.rs::{encode_chats_catalog_blob_raw, decode_chats_catalog_blob, aad_chats_catalog}`.
-**Spec:** `docs/spec/protocol.md` § 9.23 (`MYM1` envelope + roster inner shape + report-don't-empty + `read_or_empty` collapse) + § 5.2 (AAD formula, role `"chats-catalog"`) + § 3.4 registry entries `"chats-catalog-key"` (the KEK role) and `"chats-catalog-sync-id"` (the Phase-2 sync blob-id role).
+**Spec:** `docs/spec/protocol.md` § 9.23 (`MYM1` envelope + roster inner shape + report-don't-empty + `read_or_empty` collapse) + § 5.2 (AAD formula, role `"chats-catalog"`) + § 3.4 registry entries `"chats-catalog-key"` (the KEK role) and `"chats-catalog-sync-id"` (the sync blob-id role).
 
 ## Canonical roster inner plaintext (like `attachments-catalog`)
 
@@ -17,7 +17,7 @@ Unlike `attachments-catalog` there is no forward-compat unknown-field tolerance 
 ## Two distinct load-bearing role strings, plus the sync identifier
 
 - **KEK (HKDF) role** `"chats-catalog-key"` (17 ASCII bytes) — `catalog_key = DeriveSubkey(root_key, "chats-catalog-key")` per § 3.2 + § 3.4. Pinned independently in the `hkdf-sha256` category.
-- **Sync-id (HKDF) role** `"chats-catalog-sync-id"` (21 ASCII bytes) — the Phase-2 sync blob-id of `vault.chats` (first 16 bytes of the output), an identifier derivation like `catalog-sync-id`, NOT a KEK. Pinned independently in the `hkdf-sha256` category.
+- **Sync-id (HKDF) role** `"chats-catalog-sync-id"` (21 ASCII bytes) — the sync blob-id of `vault.chats` (first 16 bytes of the output), an identifier derivation like `catalog-sync-id`, NOT a KEK. Pinned independently in the `hkdf-sha256` category.
 - **AAD role** `"chats-catalog"` (13 ASCII bytes, length-prefixed) — the role inside `aad_chats_catalog`: `"myne.v0.1|"` (10 B) + protocol_version `0x01` (1 B) + 2-B BE length `0x000d` + role (13 B) + `account_number_hash` (16 B) = 42 bytes. Pinned by the `aad-construction` case.
 
 ## Pipeline (as fixed by the reference implementation)

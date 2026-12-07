@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://myne-md.github.io/myne-test-vectors/schema/v0.1/argon2id.json",
   "title": "argon2id — case shape (v0.1)",
-  "description": "Pins protocol::derive_password_wrap_key + protocol::derive_recovery_wrap_key_from_normalized + protocol::derive_quick_unlock_pin_wrap_key byte mapping under canonical Phase 1 Argon2id parameters (m_kib=262144 = 256 MiB, t=3, p=2, argon2_version=0x13). Single case_kind (round-trip pin only); the input_path field dispatches password-side vs recovery-side vs quickunlock-pin at the runner level. EXPECTED RUNTIME: ~3 seconds per case at canonical params; 7 cases → ~21 seconds added to `cargo test`. Default-on (NOT #[ignore]-gated) — protocol-contract assertion warrants default execution. Spec contract: docs/spec/protocol.md §3 (KDF + salt prefixes) + §4 (KDF parameter block) + §9.14.2 (quick-unlock PIN derivation) + decisions.md 2026-04-26 KDF-calibration entry.",
+  "description": "Pins protocol::derive_password_wrap_key + protocol::derive_recovery_wrap_key_from_normalized + protocol::derive_quick_unlock_pin_wrap_key byte mapping under canonical v0.1 Argon2id parameters (m_kib=262144 = 256 MiB, t=3, p=2, argon2_version=0x13). Single case_kind (round-trip pin only); the input_path field dispatches password-side vs recovery-side vs quickunlock-pin at the runner level. EXPECTED RUNTIME: ~3 seconds per case at canonical params; 7 cases → ~21 seconds added to `cargo test`. Default-on (NOT #[ignore]-gated) — protocol-contract assertion warrants default execution. Spec contract: docs/spec/protocol.md §3 (KDF + salt prefixes) + §4 (KDF parameter block) + §9.14.2 (quick-unlock PIN derivation) + decisions.md 2026-04-26 KDF-calibration entry.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -55,7 +55,7 @@
         "p": { "type": "integer", "const": 2 },
         "argon2_version_hex": { "type": "string", "const": "13", "description": "Argon2 v1.3 (RFC 9106)." }
       },
-      "description": "Canonical Phase 1 Argon2id parameter block. All 4 fields pinned to const values in v0.1. A later major version may relax them — v0.2 has not allocated its KDF yet, so nothing is relaxed today."
+      "description": "Canonical v0.1 Argon2id parameter block. All 4 fields pinned to const values in v0.1. A later major version may relax them — v0.2 has not allocated its KDF yet, so nothing is relaxed today."
     },
     "expected_wrap_key_hex": {
       "type": "string",
