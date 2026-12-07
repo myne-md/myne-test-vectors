@@ -489,6 +489,13 @@
               "type": "boolean",
               "description": "ingest-image-compression toggle. Inverse-default bool: default true, emitted ONLY when false (like attachment_ocr_enabled). Canonical key 'attachment_c' — before attachment_ocr_enabled."
             },
+            "attachment_folders": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "The deliberately created EMPTY attachment folders (attachment-folders), a namespace separate from the note folders. Set-canonical: NFC-normalized, byte-sorted, exact-deduplicated, one trailing slash per entry; omitted entirely when empty. Canonical key 'attachment_f' — between attachment_compression_enabled and attachment_ocr_enabled."
+            },
             "attachment_ocr_enabled": {
               "type": "boolean",
               "description": "image-OCR toggle (MYND-441). Inverse-default bool: default true, emitted ONLY when false. Canonical key 'attachment_o'."
