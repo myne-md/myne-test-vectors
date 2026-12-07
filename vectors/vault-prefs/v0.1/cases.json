@@ -1159,7 +1159,7 @@
   },
   {
     "vector_id": "vault-prefs/v0.1/decrypt-attachment-folders",
-    "description": "Round-trip with encrypt-attachment-folders: the same blob decodes back to a PrefsView carrying the two attachment folders as a sorted, deduplicated set beside the two attachment toggles. A decoder that does not know the field tolerates it per the 9.5.2 forward-compat rule and reads it as an EMPTY set, the state that means 'no empty attachment folder was ever appointed' rather than 'the attachment folders were removed'.",
+    "description": "Round-trip with encrypt-attachment-folders: the same blob decodes back to a PrefsView carrying the two attachment folders as a sorted, deduplicated set beside the two attachment toggles. Because attachment_folders sorts inside the decoder's strip_prefix run (before auto_lock_seconds), a pre-feature client does NOT skip the key: it misses the markers behind it, silently takes those fields' defaults, and its next read-modify-write persists the loss. The key is additive only within a fleet that ships it — protocol/src/prefs.rs, 'What forward-compatibility promises, and where it stops' states that parser constraint.",
     "case_kind": "decrypt_ok",
     "input_blob_hex": "4d5950310100e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5000000b8ee962910ec34c75e239c65894c1a969722191b56b287384fc5076a08a671477738335c88514d0ace32c3909c67c7628ed6fcc92236d93327732763a225d16eb43531fb069a2e5d55317d7038a667f24decc8c572a75f4b98312de392d923cb604d5dd85093dc99214ffc6b23f1e62f36d41a62c6f5438f32f1eb7e69cedca9c911bccf2f2055ca957acd5deb2fbdc9a2166df6e4ab880917e7cdecb8467a077e7068d8127738c352868dbc9c6a7a3781b69dc035c49b3ab6",
     "input_root_key_hex": "4242424242424242424242424242424242424242424242424242424242424242",
