@@ -1,7 +1,7 @@
 # `scram-auth` vectors (v0.1)
 
 Byte-level KAT for the **SCRAM-SHA-256-PLUS client proof** — the deterministic
-client-side crypto of the Phase 2 device-authentication handshake. Spec
+client-side crypto of the sync device-authentication handshake. Spec
 `docs/spec/server-protocol.md` (auth, MYND-420) · RFC 5802 / 7677 / 9266.
 Reference implementation: `protocol/src/scram.rs::scram_client_proof`.
 

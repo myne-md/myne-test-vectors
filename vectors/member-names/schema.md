@@ -52,7 +52,7 @@ A porter must not conflate the two, and must not invent a third:
   inside `aad_member_names_blob(account_number_hash, group_key_epoch)`.
 
 `GroupRole::MemberNamesSyncId` (`"member-names-sync-id"`) derives the reserved
-16-byte sync blob-id of `vault.member-names` for Phase 2 sync. It is an **identifier**
+16-byte sync blob-id of `vault.member-names` for sync. It is an **identifier**
 derivation, not a KEK; the KEK stays `member-names-key`. Both are pinned here as
 `group_subkey` cases with a non-vacuity check that the two derived keys differ.
 

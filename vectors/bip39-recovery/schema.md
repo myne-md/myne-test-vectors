@@ -31,7 +31,7 @@ The machine-readable contract lives at [`schema/v0.1.json`](../../schema/v0.1.js
 
 - `input_raw_phrase_utf8_hex` — the raw user-typed phrase, UTF-8 bytes (hex). The only per-case-varying input.
 - `input_salt_random_hex` (16 B) + `input_account_number_hash_hex` (16 B) — recovery salt-domain inputs.
-- `input_kdf_params` — `{ m_kib, t, p, argon2_version_hex }`; canonical Phase 1 = `{262144, 3, 2, "13"}`.
+- `input_kdf_params` — `{ m_kib, t, p, argon2_version_hex }`; canonical v0.1 = `{262144, 3, 2, "13"}`.
 - `informational_normalized_phrase_utf8_hex` — the `normalize_user_phrase` output fed to Argon2id (auditable; identical across the set).
 - `expected_recovery_wrap_key_hex` — the 32-byte `recovery_wrap_key` (identical across the set).
 
@@ -59,7 +59,7 @@ Argon2id at canonical params is **~3 s per case** (~9 s for the 3-case set) and 
 
 - **BIP-39 checksum validation.** `derive_recovery_wrap_key_from_normalized` does not parse or validate the wordlist/checksum — it normalizes and derives. An invalid phrase produces a normalized string that simply fails AEAD-tag verification later at the `recovery_wrap` unwrap stage (non-distinguishing error per recovery-flow § 3.4). Wordlist-membership is out of scope here.
 - **`RecoveryPhrase::join_normalized`.** The generation-side canonicalizer (for phrases Myne itself generated, already lowercase) is a separate path; this category pins the user-input path (`normalize_user_phrase`).
-- **Non-canonical KDF params.** Only the canonical Phase 1 params are pinned. Param-block byte serialization is covered by `argon2id` + `vault-meta`.
+- **Non-canonical KDF params.** Only the canonical v0.1 params are pinned. Param-block byte serialization is covered by `argon2id` + `vault-meta`.
 
 ## Regeneration
 

@@ -1,6 +1,6 @@
 # `vault-prefs` vector schema
 
-Pins the byte mapping of `protocol::encode_prefs_blob_raw` + `protocol::decode_prefs_blob` (Rust crate `protocol`, in the [main `myne` repo](https://github.com/myne-md/myne)). The codec emits and consumes `vault.prefs` — the v0.1 vault-level singleton encrypted-preferences blob (MYP1 magic) that lives next to `vault.meta` and carries user-controllable preferences (Phase 1: the screen-capture-protection toggle from MYND-55 / MYND-160).
+Pins the byte mapping of `protocol::encode_prefs_blob_raw` + `protocol::decode_prefs_blob` (Rust crate `protocol`, in the [main `myne` repo](https://github.com/myne-md/myne)). The codec emits and consumes `vault.prefs` — the v0.1 vault-level singleton encrypted-preferences blob (MYP1 magic) that lives next to `vault.meta` and carries user-controllable preferences (v0.1: the screen-capture-protection toggle from MYND-55 / MYND-160).
 
 **Reference implementation:** `protocol/src/prefs.rs::{encode_prefs_blob_raw, decode_prefs_blob}`.
 **Spec:** `docs/spec/protocol.md` § 9.5 (`vault.prefs` outer envelope + inner canonical JSON + AAD + size cap + migration-less semantic) + § 3.4 registry entry `"myne.v0.1 prefs-key"` + § 5.2 `AAD_prefs_blob` formula.
