@@ -10,7 +10,7 @@ the [main `myne` repo](https://github.com/myne-md/myne), and
 `internal/auth/scram/scram.go` (`ExporterLabel` / `ExporterLen`) in
 the `myne-server` companion repository.
 **Spec:** RFC 9266 §3 (`tls-exporter` channel binding for TLS 1.3) ·
-`docs/spec/server-protocol.md` §3.1 (SCRAM-SHA-256-PLUS).
+`server-protocol.md` §3.1 (SCRAM-SHA-256-PLUS).
 
 ## Why a category exists for two constants
 

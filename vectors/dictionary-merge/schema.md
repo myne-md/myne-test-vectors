@@ -1,6 +1,6 @@
 # `dictionary-merge` vector schema
 
-Pins the canonical `0x02` `vault.dictionary` payload and the `sync-protocol.md` § 10.2.1 merge of two such payloads, with a **per-word removal clock**. Reference implementation: `core/src/plugins/sync/dictionary_payload.rs` (the merge) and `protocol/src/dictionary_blob.rs` (the codec that wraps it). Spec: `docs/spec/sync-protocol.md` § 10.2.1 plus `docs/spec/protocol.md` § 9.13.2. Decision: `design notes/protocol/0710` (myne-md/myne#640).
+Pins the canonical `0x02` `vault.dictionary` payload and the `sync-protocol.md` § 10.2.1 merge of two such payloads, with a **per-word removal clock**. Reference implementation: `core/src/plugins/sync/dictionary_payload.rs` (the merge) and `protocol/src/dictionary_blob.rs` (the codec that wraps it). Spec: `sync-protocol.md` § 10.2.1 plus `docs/spec/protocol.md` § 9.13.2. Decision: `design notes/protocol/0710` (myne-md/myne#640).
 
 This category exists because `vault.dictionary` did not sync at all before that decision: there was no sync-id derivation, no subkey role and no phase in the engine, so no peer ever held a copy and no merge ever ran. The clockless set union the spec described was therefore unreachable rather than wrong in the field. Enabling sync without clocks would have created the defect, so the removal clock ships in the first synced generation.
 

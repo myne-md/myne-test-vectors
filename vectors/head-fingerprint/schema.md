@@ -1,7 +1,7 @@
 # `head-fingerprint` vectors (v0.1)
 
 Byte-level KAT for the **head SAS fingerprint** — the short human-comparable
-string derived from a `head_id`. Spec `docs/spec/sync-protocol.md` **§6.3**
+string derived from a `head_id`. Spec `sync-protocol.md` **§6.3**
 (SYNC-17). Reference implementation: `protocol/src/vault_head.rs::head_fingerprint`.
 
 This is the value two devices **eye-compare** out-of-band: at device enrollment
