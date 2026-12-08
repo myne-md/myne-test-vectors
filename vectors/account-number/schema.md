@@ -3,7 +3,7 @@
 Pins the byte mapping of `protocol::parse_account_number` (Rust crate `protocol`, in the [main `myne` repo](https://github.com/myne-md/myne)) — the liberal-parse normalizer that converts user-typed account-number strings into a canonical 20-character Crockford-base32 form + 16-byte hash. Together with `generate_account_number` (not exercised in this category because it pulls from CSPRNG) these define the v0.1 account-identity contract.
 
 **Reference implementation:** `protocol/src/account_number.rs::parse_account_number`.
-**Spec:** `docs/spec/protocol.md` (high-level binding into Argon2id salts + `vault.meta` offset 6) + `docs/spec/account-number.md` § 3 (canonical form definition) + § 5 (liberal-parse normalization pipeline) + `design notes` 2026-04-28 entry "Account-number Damm-32 polynomial form freeze".
+**Spec:** `docs/spec/protocol.md` (high-level binding into Argon2id salts + `vault.meta` offset 6) + `account-number.md` § 3 (canonical form definition) + § 5 (liberal-parse normalization pipeline) + `design notes` 2026-04-28 entry "Account-number Damm-32 polynomial form freeze".
 
 ## Pipeline (as fixed by `account-number.md` § 5)
 

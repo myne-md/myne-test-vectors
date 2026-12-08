@@ -2,7 +2,7 @@
 
 Byte-level KAT for the **vault-head manifest** — the canonical
 `uuid → content_nonce` map whose SHA-256 the vault head commits as
-`manifest_hash`. Spec `docs/spec/sync-protocol.md` **§4.2** (MYND-414).
+`manifest_hash`. Spec `sync-protocol.md` **§4.2** (MYND-414).
 Reference implementation: `protocol/src/manifest.rs`.
 
 The head keeps only `manifest_hash` (§3.2), so the head stays O(1) in vault size.
