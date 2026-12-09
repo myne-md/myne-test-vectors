@@ -1,7 +1,7 @@
 # `embed-layout` vector schema
 
-Pins the **form-C embed layout segments** (`docs/spec/wikilink.md` §2 form 12 / §5.1 and
-`docs/spec/markdown-dialect.md` §6 / §7, myne-md/myne#409, in the
+Pins the **form-C embed layout segments** (`wikilink.md` §2 form 12 / §5.1 and
+`markdown-dialect.md` §6 / §7, myne-md/myne#409, in the
 [main `myne` repo](https://github.com/myne-md/myne)): how a conformant client splits an attachment
 embed's alias into a display filename plus the author's layout choices, and what the
 attachments-included export writes in their place.

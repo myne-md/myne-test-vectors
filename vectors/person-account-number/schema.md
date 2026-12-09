@@ -1,7 +1,7 @@
 # `person-account-number` — v0.2 person-derived account number
 
 Cross-implementation vectors for `protocol::account_number_from_person_id`
-+ `protocol::person_id_hash` (`docs/spec/account-number.md` §3.1,
++ `protocol::person_id_hash` (`account-number.md` §3.1,
 `protocol.md` §3.1, myne-md/myne#911).
 
 One number per PERSON rather than per vault. The 20-character canonical form is

@@ -1,6 +1,6 @@
 # `vault_meta_rewrite` vector schema
 
-Pins the byte mapping of `protocol::rewrite_vault_meta_password_side` (Rust crate `protocol`, in the [main `myne` repo](https://github.com/myne-md/myne)). The function rewrites the password side of an existing `vault.meta` while byte-preserving the recovery side and the `items_key` block — the load-bearing primitive behind the post-recovery password commit (`vault_complete_recovery` / A8f). Reference implementation: `protocol/src/vault_meta.rs::rewrite_vault_meta_password_side`. Spec: `docs/spec/protocol.md` § 9.3 (on-disk layout) + `docs/spec/recovery-flow.md` § 4.2 (atomicity) + § 4.4 (recovery-side preservation).
+Pins the byte mapping of `protocol::rewrite_vault_meta_password_side` (Rust crate `protocol`, in the [main `myne` repo](https://github.com/myne-md/myne)). The function rewrites the password side of an existing `vault.meta` while byte-preserving the recovery side and the `items_key` block — the load-bearing primitive behind the post-recovery password commit (`vault_complete_recovery` / A8f). Reference implementation: `protocol/src/vault_meta.rs::rewrite_vault_meta_password_side`. Spec: `docs/spec/protocol.md` § 9.3 (on-disk layout) + `recovery-flow.md` § 4.2 (atomicity) + § 4.4 (recovery-side preservation).
 
 ## Pipeline (as fixed by the reference implementation)
 

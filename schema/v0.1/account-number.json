@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://myne-md.github.io/myne-test-vectors/schema/v0.1/account-number.json",
   "title": "account-number — case shape (v0.1)",
-  "description": "Pins protocol::parse_account_number byte mapping for cross-implementation conformance: 20-character Crockford-base32 canonical form + Damm-32 check digit + display formatter (`MY-XXXX-XXXX-XXXX-XXXX-X`) + liberal-parsing normalization. Two case kinds: 'parse_ok' (canonical/display/lowercase/whitespace permutations all normalize to the same AccountNumber), 'parse_fail' (wrong length, non-Crockford characters per spec §5 step 7 strict, Damm-32 check failures including single-substitution + adjacent-transposition catches). Spec contract: docs/spec/protocol.md + docs/spec/account-number.md §3 + §5 + decisions.md 2026-04-28 Damm-32 polynomial form freeze.",
+  "description": "Pins protocol::parse_account_number byte mapping for cross-implementation conformance: 20-character Crockford-base32 canonical form + Damm-32 check digit + display formatter (`MY-XXXX-XXXX-XXXX-XXXX-X`) + liberal-parsing normalization. Two case kinds: 'parse_ok' (canonical/display/lowercase/whitespace permutations all normalize to the same AccountNumber), 'parse_fail' (wrong length, non-Crockford characters per spec §5 step 7 strict, Damm-32 check failures including single-substitution + adjacent-transposition catches). Spec contract: docs/spec/protocol.md + account-number.md §3 + §5 + decisions.md 2026-04-28 Damm-32 polynomial form freeze.",
   "type": "object",
   "required": ["vector_id", "description", "case_kind"],
   "unevaluatedProperties": false,
