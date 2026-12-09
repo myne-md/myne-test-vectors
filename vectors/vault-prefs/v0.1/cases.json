@@ -1172,6 +1172,11 @@
         "travel/2024/"
       ],
       "attachment_ocr_enabled": false,
+      "auto_lock_seconds": 300,
+      "date_format": "dmy",
+      "deliberate_folders": [
+        "Archive/"
+      ],
       "screen_capture_protection": true
     }
   }
