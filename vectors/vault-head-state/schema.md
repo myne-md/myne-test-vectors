@@ -3,7 +3,7 @@
 Pins the byte mapping of `protocol::encode_head_state` + `protocol::decode_head_state` (Rust crate `protocol`, in the [main `myne` repo](https://github.com/myne-md/myne)). The codec emits and consumes `vault.head-state` — the v0.1 **device-local sync baseline** (`MYH1` magic; MYND-416) that a device writes next to `vault.meta` to remember the last vault head it accepted.
 
 **Reference implementation:** `protocol/src/vault_head.rs::{encode_head_state, decode_head_state}`.
-**Spec:** `docs/spec/protocol.md` § 9.16 (the `MYH1` envelope) + § 3.4 registry entry `"myne.v0.1 vault-head-mac"` (the MAC key role) + `docs/spec/sync-protocol.md` § 3 (the wrapped head record itself).
+**Spec:** `docs/spec/protocol.md` § 9.16 (the `MYH1` envelope) + § 3.4 registry entry `"myne.v0.1 vault-head-mac"` (the MAC key role) + `sync-protocol.md` § 3 (the wrapped head record itself).
 
 ## Relationship to the `vault-head` category
 
