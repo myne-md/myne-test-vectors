@@ -28,6 +28,7 @@ invisible.
 | `last_used_at` | integer, optional | epoch seconds of the last call that reached the host. Omitted when never used |
 | `model` | string, optional | the discriminator. Emitted only for `exclude`, so an older blob re-encodes byte for byte |
 | `write_folders` | array, optional | the write ALLOW list, present under `exclude` only. Empty or absent means write nowhere |
+| `write_follows_read` | boolean, optional | the alternative write model under `exclude`: write follows the read scope, so every readable folder — the root and folders created later included — may be written. **Emitted only when `true`**, after the `write_folders` key slot. A reader MUST refuse it beside a non-empty `write_folders` list and beside the retired `folders` model |
 | `disabled_verbs` | array of strings, optional | the catalog verbs this connection may NOT use, as a canonical **set** (sorted, exact-deduplicated). **Omitted when empty**, which means every verb is available: a grant written before the member existed must keep its full set, because the other reading would turn an upgrade into a revocation. A reader MUST refuse it beside the retired `folders` model, which has no verb vocabulary to subtract from |
 
 ## The model discriminator, and why shape-inference is not allowed
@@ -69,12 +70,14 @@ cases[]:
 
 The canonical projection captures:
 
-- **Member order** `approved_at` < `excluded_folders` < `folders` < `last_used_at` < `model`.
+- **Member order** `approved_at` < `excluded_folders` < `folders` < `last_used_at` < `model` < `write_folders` < `write_follows_read`.
 - **The omission rules that make re-encoding a fixed point**: `model` only for
   `exclude`; `excluded_folders` only when non-empty (an empty exclusion set is a
   complete grant meaning the whole vault, and costs no array); `folders` always,
   even empty, because under the legacy model "nothing was captured" and "nothing
-  is readable" are different statements.
+  is readable" are different statements; `write_follows_read` only when `true`
+  (a `false` is omitted so a grant written before the member existed re-encodes
+  byte for byte).
 - **Folder sets are sets**: NFC folding, exact deduplication, lexicographic order.
   Case is PRESERVED in the stored set; the resolver lowercases on read, so a
   differently-cased sibling stays two entries at rest and one key in effect.
@@ -88,9 +91,11 @@ The canonical projection captures:
 The rejection set is the half a round-trip case cannot express, and it is where a
 port drifts. A reader MUST refuse: both arrays in one object; an exclusion list
 beside no `model`; the legacy model with no array; an unknown `model` token; an
-unknown member; a repeated member; an object with no `approved_at`; and a write
-list beside the retired allow-list model. The reference decoder collapses all of
-these to `None`, so this family pins "must be refused" rather than a variant name.
+unknown member; a repeated member; an object with no `approved_at`; a write
+list or `write_follows_read` beside the retired allow-list model; and the two
+write models together (a non-empty `write_folders` list beside
+`write_follows_read: true`). The reference decoder collapses all of these to
+`None`, so this family pins "must be refused" rather than a variant name.
 
 `reject-unknown-member` uses a member **no build writes**. It used to name
 `write_folders`, which was right while the write grant was a future extension, and
@@ -130,6 +135,27 @@ than in the codec, because it is a rule about a pair of members and the codec se
 one object at a time; a grant that violates it is refused at approval, so it never
 reaches the bytes this family describes.
 
+### The second write model: `write_follows_read`
+
+`write_follows_read: true` replaces the explicit write allow list with the read
+scope itself: the connection may write in every folder its denial list leaves
+readable — the root and folders created after approval included. It is the
+alternative to `write_folders`, never an addition:
+
+- it is emitted only when `true`; a `false` is omitted, so a grant written before
+  the member existed re-encodes byte for byte;
+- it sorts **after** `write_folders`, giving the canonical order `approved_at` <
+  `excluded_folders` < `folders` < `last_used_at` < `model` < `write_folders` <
+  `write_follows_read`;
+- a non-empty `write_folders` list beside `write_follows_read: true` is refused
+  (`reject-write-follows-read-beside-write-list`): the two write models are
+  alternatives, not permissions to merge;
+- `write_follows_read` beside the retired `folders` model is refused whatever its
+  value (`reject-write-follows-read-on-the-retired-model`), for the same reason a
+  write list is;
+- the "a write folder must also be readable" rule holds by construction here,
+  because the write scope IS the readable scope.
+
 ## Cases
 
 | vector | pins |
@@ -142,6 +168,7 @@ reaches the bytes this family describes.
 | `folders-nfc-sorted-deduped` | NFC folding, exact dedup, lexicographic order, case preserved |
 | `write-grant-rides-after-model` | the write allow list's position, and its set encoding |
 | `write-grant-empty-list-is-omitted` | an empty write list means write nowhere and costs no bytes |
+| `write-follows-read` | the alternative write model: emitted only when true, after the `write_folders` slot |
 | `served-once-a-read-write-grant-records-it` | the usage stamp beside a write grant |
 | `consumes-only-the-object-trailing` | the cursor-advance contract |
 | `reject-both-arrays` | model/array disagreement |
@@ -151,4 +178,6 @@ reaches the bytes this family describes.
 | `reject-unknown-member` | forward-compat does not extend to this object |
 | `reject-write-list-on-the-retired-model` | one approval may not carry two readings |
 | `reject-repeated-member` | two answers to one question |
+| `reject-write-follows-read-beside-write-list` | the two write models are alternatives, not permissions to merge |
+| `reject-write-follows-read-on-the-retired-model` | the follows-read member belongs to the exclusion model only |
 | `reject-missing-approved-at` | a grant nobody can date is not an approval |
