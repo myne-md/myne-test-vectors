@@ -2,7 +2,7 @@
   "schema": "mcp-connection",
   "protocol_version": "v0.1",
   "spec_section": "protocol.md \u00a79.5.2 (mcp_connections canonical JSON inside vault.prefs)",
-  "description": "Pins protocol::prefs::parse_mcp_connection_grant: the canonical-JSON decoder for one mcp_connections grant record inside vault.prefs (external MCP connection scopes, myne-md/myne#923). parse_ok cases pin the decoded grant as its canonical re-encoding (lexicographic member order approved_at < excluded_folders < folders < last_used_at < model < write_folders, NFC + sorted + deduped folder sets, model emitted only for exclude, write_folders omitted when empty) plus the exact consumed byte count; parse_reject cases pin the inputs a reader MUST refuse rather than reinterpret, which is where a second implementation drifts: a grant carrying both read arrays, a write list beside the retired model, an unknown model token, an unknown member, and a repeated member. The two scopes are deliberately asymmetric: the read scope is a DENY list (an exclusion is reversible by revoking it) and the write scope an ALLOW list (a write into a folder nobody anticipated is the surprise worth preventing), so an empty excluded_folders means the whole vault and an empty write_folders means write nowhere.",
+  "description": "Pins protocol::prefs::parse_mcp_connection_grant: the canonical-JSON decoder for one mcp_connections grant record inside vault.prefs (external MCP connection scopes, myne-md/myne#923). parse_ok cases pin the decoded grant as its canonical re-encoding (lexicographic member order approved_at < excluded_folders < folders < last_used_at < model < write_folders < write_follows_read, NFC + sorted + deduped folder sets, model emitted only for exclude, write_folders omitted when empty, write_follows_read emitted only when true) plus the exact consumed byte count; parse_reject cases pin the inputs a reader MUST refuse rather than reinterpret, which is where a second implementation drifts: a grant carrying both read arrays, a write list or write_follows_read beside the retired model, the two write models together, an unknown model token, an unknown member, and a repeated member. The two scopes are deliberately asymmetric: the read scope is a DENY list (an exclusion is reversible by revoking it) and the write scope an ALLOW list (a write into a folder nobody anticipated is the surprise worth preventing), so an empty excluded_folders means the whole vault and an empty write_folders means write nowhere.",
   "cases": [
     {
       "vector_id": "mcp-connection/v0.1/exclude-model-roundtrip",
@@ -59,6 +59,14 @@
       "input_bytes_utf8_hex": "7b22617070726f7665645f6174223a312c226d6f64656c223a226578636c756465222c2277726974655f666f6c64657273223a5b5d7d",
       "expected_consumed_len": 54,
       "expected_canonical_utf8_hex": "7b22617070726f7665645f6174223a312c226d6f64656c223a226578636c756465227d"
+    },
+    {
+      "vector_id": "mcp-connection/v0.1/write-follows-read",
+      "description": "write_follows_read true replaces the explicit write allow list with every folder the exclusion-model read scope covers, including root and future folders. It is emitted only when true, after the write_folders key slot.",
+      "case_kind": "parse_ok",
+      "input_bytes_utf8_hex": "7b22617070726f7665645f6174223a312c226d6f64656c223a226578636c756465222c2277726974655f666f6c6c6f77735f72656164223a747275657d",
+      "expected_consumed_len": 61,
+      "expected_canonical_utf8_hex": "7b22617070726f7665645f6174223a312c226d6f64656c223a226578636c756465222c2277726974655f666f6c6c6f77735f72656164223a747275657d"
     },
     {
       "vector_id": "mcp-connection/v0.1/served-once-a-read-write-grant-records-it",
@@ -133,6 +141,18 @@
       "description": "A repeated member is refused, so a hand-edited blob cannot carry two answers to one question.",
       "case_kind": "parse_reject",
       "input_bytes_utf8_hex": "7b22617070726f7665645f6174223a312c22617070726f7665645f6174223a322c226d6f64656c223a226578636c756465227d"
+    },
+    {
+      "vector_id": "mcp-connection/v0.1/reject-write-follows-read-beside-write-list",
+      "description": "The follows-read write model and a non-empty explicit write allow list are alternatives, not permissions to merge, so the pair is refused.",
+      "case_kind": "parse_reject",
+      "input_bytes_utf8_hex": "7b22617070726f7665645f6174223a312c226d6f64656c223a226578636c756465222c2277726974655f666f6c64657273223a5b22576f726b2f225d2c2277726974655f666f6c6c6f77735f72656164223a747275657d"
+    },
+    {
+      "vector_id": "mcp-connection/v0.1/reject-write-follows-read-on-the-retired-model",
+      "description": "write_follows_read belongs to the exclusion read model and is refused beside the retired folders model, whether its value is true or false.",
+      "case_kind": "parse_reject",
+      "input_bytes_utf8_hex": "7b22617070726f7665645f6174223a312c22666f6c64657273223a5b5d2c2277726974655f666f6c6c6f77735f72656164223a66616c73657d"
     },
     {
       "vector_id": "mcp-connection/v0.1/reject-missing-approved-at",
