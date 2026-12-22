@@ -35,6 +35,7 @@
         "aad_person_wrap",
         "aad_person_keypair",
         "aad_vault_invite",
+        "aad_invite_note",
         "aad_agent_memory_blob_v0_2",
         "aad_awareness_frame",
         "aad_member_names_blob",
@@ -500,6 +501,38 @@
             {
               "required": [
                 "input_recipient_fingerprint_hex"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "input_builder_name": {
+            "const": "aad_invite_note"
+          }
+        },
+        "required": [
+          "input_builder_name"
+        ]
+      },
+      "then": {
+        "required": [
+          "input_role_label",
+          "input_account_number_hash_hex"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "input_kdf_params"
+              ]
+            },
+            {
+              "required": [
+                "input_items_key_id_hex"
               ]
             }
           ]
